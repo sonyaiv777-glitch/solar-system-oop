@@ -1,0 +1,7 @@
+*.o
+*.exe
+*.out
+solar_system
+.vscode/
+.idea/
+build/
