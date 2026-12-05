@@ -12,7 +12,7 @@ protected:
     sf::Color color;
     sf::Vector2f position;
 
-    static int bodyCount; 
+    static int bodyCount;
 
 public:
     CelestialBody(const std::string& name, float radius, sf::Color color, sf::Vector2f pos = {0.f, 0.f});
@@ -40,6 +40,38 @@ public:
 
     void update(float dt) override;
     void draw(sf::RenderWindow& window, bool showOrbits) const override;
+};
+
+class Planet : public CelestialBody {
+protected:
+    float semiMajorAxis;
+    float semiMinorAxis;
+    float angularSpeed;
+    float currentAngle;
+    sf::Vector2f orbitCenter;
+    bool hasRings;
+
+public:
+    Planet(const std::string& name, float radius, sf::Color color,
+           sf::Vector2f orbitCenter, float a, float b, float speed,
+           float startAngle = 0.f, bool hasRings = false);
+
+    Planet(const std::string& name, float radius, sf::Color color,
+           sf::Vector2f orbitCenter, float orbitRadius, float speed);
+
+    void update(float dt) override;
+    void draw(sf::RenderWindow& window, bool showOrbits) const override;
+};
+
+class Moon : public Planet {
+private:
+    const Planet* parentPlanet;
+
+public:
+    Moon(const std::string& name, float radius, sf::Color color,
+         const Planet* parent, float orbitRadius, float speed);
+
+    void update(float dt) override;
 };
 
 #endif 
